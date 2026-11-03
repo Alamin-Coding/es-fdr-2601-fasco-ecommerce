@@ -1,13 +1,24 @@
-import {Link, useNavigate} from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { FaMoon, FaSun } from "react-icons/fa";
 import NavImg from "../assets/FASCO.png";
 import Button from "./ui/Button";
 
-
 const Navbar = () => {
-  const navigate = useNavigate()
-  const handleSignup = ()=> {
-	navigate("/signup")
-  }
+	const navigate = useNavigate();
+	const [isDark, setIsDark] = useState(
+		() => window.localStorage.getItem("theme") === "dark",
+	);
+
+	useEffect(() => {
+		document.documentElement.classList.toggle("dark", isDark);
+		window.localStorage.setItem("theme", isDark ? "dark" : "light");
+	}, [isDark]);
+
+	const handleSignup = () => {
+		navigate("/signup");
+	};
+
 	return (
 		<div className="">
 			<div className=" container max-w-[1281px] pl-10">
@@ -34,6 +45,15 @@ const Navbar = () => {
 							</li>
 						</ul>
 						<Button onSignup={handleSignup} text="Sign Up" />
+						<button
+							onClick={() => setIsDark((current) => !current)}
+							aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+							aria-pressed={isDark}
+							className="flex cursor-pointer items-center gap-2 rounded-md bg-orange-500 px-3 py-2 text-white"
+						>
+							{isDark ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+							{isDark ? "Light" : "Dark"}
+						</button>
 					</div>
 				</nav>
 			</div>
