@@ -4,7 +4,7 @@ import topImg from "../../assets/heromodel3.png";
 import bottomImg from "../../assets/heromodel4.png";
 const Hero = () => {
 	return (
-		<section className="bg-white dark:bg-slate-600">
+		<section className="bg-white dark:bg-slate-600 pt-15">
 			<div className="container max-w-[1281px] mx-auto">
 				<div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr_1fr] gap-4 items-center text-center">
 					{/* Left image */}

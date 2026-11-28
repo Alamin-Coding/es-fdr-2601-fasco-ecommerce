@@ -20,36 +20,55 @@ import PeakyBlinderSection from "../components/PeakyBlinderSection";
 import FacilitySection from "../components/FacilitySection";
 import InstagramGelary from "../components/InstagramGelary";
 import SubscribeSection from "../components/SubscribeSection";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 import { FaCartShopping } from "react-icons/fa6";
+import { useGetProductByIdQuery } from "../services/product";
+import { useEffect, useState } from "react";
 
 const ProductPage = () => {
+	const { id } = useParams();
+	const { data, isLoading, isError, isSuccess } = useGetProductByIdQuery(id);
+
+	const [mainImage, setMainImage] = useState("");
+
+	const handleImageChange = (src) => {
+		setMainImage(src);
+	};
+
+	useEffect(() => {
+		if (data?.images?.length > 0) {
+			setMainImage(data.images[0]);
+		}
+	}, [data]);
 	return (
 		<>
 			<section>
 				<div className="container">
-					<div className="flex gap-16.25">
-						<div className="productleft flex w-[615px]">
-							<div className="">
-								<img src={slide} alt="Image" />
-								<img src={slide01} alt="Image" />
-								<img src={slide02} alt="Image" />
-								<img src={slide03} alt="Image" />
-								<img src={slide04} alt="Image" />
-								<img src={slide05} alt="Image" />
-								<img src={slide06} alt="Image" />
+					<div className="grid grid-cols-2 items-start gap-20 mt-20">
+						<div className="grid grid-cols-[70px_1fr] gap-5 items-start">
+							<div className="flex flex-wrap gap-3 items-start">
+								{data?.images.map((img) => (
+									<div
+										onClick={() => handleImageChange(img)}
+										className="w-[70px] h-[93px] bg-white p-3 flex items-center justify-center shadow"
+										key={img}
+									>
+										<img src={img} className="w-full" alt="Image" />
+									</div>
+								))}
 							</div>
+
 							<div>
-								<img src={swiper} alt="Image" />
+								<img src={mainImage} alt="Image" />
 							</div>
 						</div>
-						<div className="producright flex flex-col w-[615px]">
+						<div className="producright flex flex-col">
 							<h3 className="font-volkhov text-sm leading-5 text-[#666666] mb-1.25">
 								FASCO
 							</h3>
 							<div className="flex justify-between items-center">
 								<h1 className="font-volkhov text-3xl leading-10.5 text-black mb-1.25">
-									Denim Jacket
+									{data?.title}
 								</h1>
 								<img className="w-11.25 h-11.25" src={Star} alt="Image" />
 							</div>
@@ -62,18 +81,18 @@ const ProductPage = () => {
 									<img className="w-3.75 h-3.75" src={StarBlank} alt="Star" />
 								</div>
 								<span className="font-jost text-[15px]  leading-[22.5px] text-black">
-									(3)
+									({data?.reviews.length})
 								</span>
 							</div>
 							<div className="price flex items-center mb-[30px]">
 								<span className="font-volkhov text-3xl leading-8 text-black mr-[7.17px]">
-									$39.00
+									{data?.price}
 								</span>
 								<span className="line-through font-jost text-base leading-[19.2px] text-[#666666] mr-[8.91px]">
 									$59.00
 								</span>
 								<button className="font-jost text-[11px] leading-4 text-white px-[9.69px] py-[2.25px] rounded-2xl bg-[#DA3F3F]">
-									SAVE <span>33%</span>
+									SAVE <span>{data?.discountPercentage}%</span>
 								</button>
 							</div>
 							<div className="flex gap-2.5 mb-[31px]">

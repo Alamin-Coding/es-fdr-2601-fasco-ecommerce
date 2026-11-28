@@ -3,7 +3,7 @@ import Root from "./components/Root";
 import HomePage from "./pages/HomePage";
 import ShopPage from "./pages/ShopPage";
 import ErrorPage from "./pages/ErrorPage";
-import ProductPage from "./pages/ProductPage";
+import ProductDetailsPage from "./pages/ProductPage";
 
 const router = createBrowserRouter([
 	{
@@ -19,8 +19,8 @@ const router = createBrowserRouter([
 				element: <ShopPage />,
 			},
 			{
-				path: "/product",
-				element: <ProductPage />,
+				path: "/shop/:id",
+				element: <ProductDetailsPage />,
 			},
 			{
 				path: "*",

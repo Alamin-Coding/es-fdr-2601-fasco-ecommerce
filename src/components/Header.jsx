@@ -9,14 +9,15 @@ import { FaRegStar } from "react-icons/fa";
 import { Link } from "react-router";
 
 const Header = () => {
+  
   return (
     <nav className=" bg-white mt-20">
       <div className=" container  mx-auto px-6  flex items-center justify-between">
 
    
-        <div>
+        <Link to="/">
             <img src={logo} alt="logo" />
-        </div>
+        </Link>
 
        <ul className="flex flex-wrap justify-center gap-6 ">
                  <li>

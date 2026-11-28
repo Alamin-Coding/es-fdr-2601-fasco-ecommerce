@@ -10,6 +10,7 @@ const ShopPage = () => {
   return (
     <>
     <FashionSection/>
+    
     <PeakyBlinderSection/>
     <FacilitySection/>
     <InstagramGelary/>

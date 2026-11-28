@@ -1,12 +1,14 @@
 import { Outlet } from "react-router"
 import Navbar from "./Navbar"
 import Footer from "../sections/Footer"
+import Header from "./Header"
 
 
 const Root = () => {
   return (
     <div>
-       <Navbar/>
+       {/* <Navbar/> */}
+       <Header/>
         <Outlet/>
        <Footer/>
     </div>

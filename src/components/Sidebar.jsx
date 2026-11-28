@@ -1,6 +1,10 @@
 import React from 'react'
+import { useGetProductsQuery } from '../services/product';
 
 const Sidebar = () => {
+    const { data, error, isLoading } = useGetProductsQuery();
+    const brands = Array.from(new Set(data?.products.map((item)=> item.brand))).filter(item => item !== undefined)
+  
   return (
     <div>
       <div className='text-left '>
@@ -43,10 +47,7 @@ const Sidebar = () => {
 
             <h3 className="font-volkhov font-normal text-[18px] text-heading mb-3">Brands</h3>
             <div className=" mb-6">
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>Minimog</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>Retrolie</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>Brook</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>Vagabond</p>
+              {brands?.map(item => <p key={item} className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>{item}</p>)}
             </div>
 
             <h3 className="font-volkhov font-normal text-[18px] text-heading mb-3">Collections</h3>
