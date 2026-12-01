@@ -1,10 +1,18 @@
 import React from 'react'
 import { useGetProductsQuery } from '../services/product';
 
-const Sidebar = () => {
+const Sidebar = ({priceRange, setPriceRange, selectedBrand, setSelectedBrand, setPage}) => {
     const { data, error, isLoading } = useGetProductsQuery();
     const brands = Array.from(new Set(data?.products.map((item)=> item.brand))).filter(item => item !== undefined)
   
+    const prices = [
+      {min:0, max:50},
+      {min:50, max:100},
+      {min:100, max:150},
+      {min:150, max:200},
+      {min:200, max:300},
+    ]
+
   return (
     <div>
       <div className='text-left '>
@@ -38,16 +46,25 @@ const Sidebar = () => {
 
             <h3 className="font-volkhov font-normal text-[18px] text-heading mb-3">Prices</h3>
             <div className=" mb-6">
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>$0 - $50</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>$50 - $100</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>$100 - $150</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>$150 - $200</p>
-              <p className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>$200 - $300</p>
+              {prices.map((range) => {
+                const active = priceRange?.min == range.min; // true - false
+                return <p onClick={(()=> {
+                  setPriceRange(active ? null : range); // when click the button then filter off
+                  setPage(1);
+                })} key={range.min} className={` mb-4 font-poppins font-normal text-[18px] text-paragraph cursor-pointer ${active && "text-red-400"}`}>${range.min} - ${range.max}</p>
+              })}
+              
             </div>
 
             <h3 className="font-volkhov font-normal text-[18px] text-heading mb-3">Brands</h3>
-            <div className=" mb-6">
-              {brands?.map(item => <p key={item} className=' mb-4 font-poppins font-normal text-[18px] text-paragraph'>{item}</p>)}
+            <div className=" mb-6 max-h-100 overflow-y-scroll">
+              {brands?.map((item) => {
+                const active = selectedBrand === item;
+                return <p onClick={() => {
+                  setSelectedBrand(active ? null : item); // abar click korle filter off
+                  setPage(1);
+                }} key={item} className={` mb-4 font-poppins font-normal text-[18px] text-paragraph cursor-pointer ${active && "text-red-400"}`}>{item}</p>
+              })}
             </div>
 
             <h3 className="font-volkhov font-normal text-[18px] text-heading mb-3">Collections</h3>

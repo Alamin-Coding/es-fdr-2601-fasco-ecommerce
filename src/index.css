@@ -53,6 +53,13 @@ html.dark {
 	--color-paragraph: #cbd5e1;
 }
 
+.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 @layer base {
 	a {
 		@apply inline-block;

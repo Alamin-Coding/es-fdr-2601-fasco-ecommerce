@@ -1,11 +1,11 @@
 import { FiTrash2, FiMinus, FiPlus } from "react-icons/fi";
 import { Link } from "react-router";
 
-const ProductCart = ({ id, title, image, price, color }) => {
+const ProductCart = ({ id, title, image, price, color, grid=false }) => {
 
 	return (
-		<Link to={`/shop/${id}`}>
-			<div>
+		<Link to={`/shop/${id}`} className={`${grid && "border border-slate-100"}`}>
+			<div className={`grid ${grid && "grid-cols-2"}`}>
 				<div>
 					<img
 						src={image}

@@ -6,7 +6,7 @@ export const productApi = createApi({
   reducerPath: 'productApi',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/' }),
   endpoints: (builder) => ({
-      getProducts: builder.query({ query: () => `products` }),
+      getProducts: builder.query({ query: () => `products?limit=0` }),
       getProductById: builder.query({ query: (id) => `products/${id}` }),
   }),
 })
