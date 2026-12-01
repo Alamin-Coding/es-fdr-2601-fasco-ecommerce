@@ -21,7 +21,7 @@ const Header = () => {
 
        <ul className="flex flex-wrap justify-center gap-6 ">
                  <li>
-                   <Link to="/Home" className='font-poppins font-normal text-[16px] text-paragraph' >Home</Link>
+                   <Link to="/" className='font-poppins font-normal text-[16px] text-paragraph' >Home</Link>
                    </li>
                    <li>
                    <Link to="/Shop" className='font-poppins font-normal text-[16px] text-paragraph' >Shop</Link>
